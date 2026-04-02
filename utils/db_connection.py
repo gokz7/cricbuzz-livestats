@@ -8,7 +8,7 @@ load_dotenv()
 
 # Always resolve DB path relative to THIS file's location
 # utils/db_connection.py → parent = utils/ → parent = project root
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent.parent #This acts like a GPS. It finds exactly my project is on my hard drive so the Notebook and the App don't get lost
 DB_PATH  = BASE_DIR / "cricket_stats.db"
 
 # Use .env value if set, otherwise use absolute path
@@ -87,3 +87,15 @@ def init_db():
 
 if __name__ == "__main__":
     init_db()
+
+#this file is our Data Foundation. It defines our Database Schema using Python classes, 
+#standardizes our File Paths so all tools stay synced, 
+#and provides a Migration Engine that allows our database to evolve safely as we add more complex cricket metrics
+
+
+
+#implemented a Migration Engine to handle Schema Evolution. 
+# The primary problem we faced was a mismatch between our expanding data requirements and our existing database structure. 
+# Without migrations, adding new metrics like 'Overs Bowled' would have required a full database reset, 
+# leading to Data Loss. By using a migration script, we can dynamically 'patch' the database structure, 
+# ensuring our analytics can grow while maintaining the Integrity of the historical match data we've already ingested
