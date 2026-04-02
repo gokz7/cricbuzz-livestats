@@ -1,0 +1,13 @@
+# Sensitive credentials
+.env
+
+# Local Database
+*.db
+
+# Python cache
+__pycache__/
+.ipynb_checkpoints/
+
+# Virtual Environment
+venv/
+.venv/
